@@ -1,7 +1,6 @@
-import React, { memo, useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import React, { memo } from 'react';
 
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Login from './Pages/Home/Login'; // Trang Home
 import Register from './Pages/Home/Register'; // Trang Register
 import UserList from './Pages/Home/UserList'; // Trang Register
@@ -53,6 +52,10 @@ import MetDocument from './Pages/FATP/Documment';
 import YieldRatePTH from './Pages/FATP/YieldRate';
 import AoiPicture from './Pages/FATP/AoiPicture';
 import FailureAnalysisScreen from './Pages/FATP/FailureAnalysis';
+import RobotMonitoring, {
+  LineDashboard as RobotLineDashboard,
+  RobotViewer as RobotMonitoringViewer,
+} from './Pages/FATP/RobotMonitoring';
 // import DryingControlScreen from './Pages/KITTING/Drying';
 
 // Overview Features
@@ -62,17 +65,6 @@ import OEEDashboard from './Pages/Overview/OEEDashboard';
 
 
 const AppRoutes = ({ user }) => {
-  const paramState = useSelector(state => state.param);
-  const navigate = useNavigate();
-
-  // useEffect(() => {
-  //   if (paramState.page.dep && paramState.page.page_name) {
-  //     navigate(`/${paramState.page.dep}/${paramState.page.page_name}`);
-  //   }
-
-  // }, [paramState.page.dep, paramState.page.page_name, navigate])
-
-
   const PrivateRoute = ({ children, isAuthenticated, isAdmin }) => {
     if (!user) {
       return <Navigate to="/Home/Login" />; // Nếu không có currentUser thì chuyển đến trang đăng nhập
@@ -133,6 +125,13 @@ const AppRoutes = ({ user }) => {
       <Route path='/FATP/YieldRatePTH' element={<PrivateRoute><YieldRatePTH /></PrivateRoute>} />
       <Route path='/FATP/AoiPicture' element={<PrivateRoute><AoiPicture /></PrivateRoute>} />
       <Route path='/FATP/FailureAnalysis' element={<PrivateRoute><FailureAnalysisScreen /></PrivateRoute>} />
+
+      <Route path='/FATP/smart-factory' element={<PrivateRoute><RobotMonitoring /></PrivateRoute>}>
+        <Route index element={<RobotLineDashboard />} />
+        <Route path='lines/:lineId' element={<RobotLineDashboard />} />
+        <Route path='robots/:robotId' element={<RobotMonitoringViewer />} />
+        <Route path='*' element={<Navigate to='/FATP/smart-factory' replace />} />
+      </Route>
 
       {/* Overview Features */}
       <Route path='/Overview/FactoryMap' element={<PrivateRoute><FactoryFloorMap /></PrivateRoute>} />

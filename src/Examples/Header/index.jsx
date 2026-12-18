@@ -136,7 +136,11 @@ const Header = ({ children, isSticky, isMini, isSmallScreen, toggleSidebar, togg
     // Thêm các tiêu đề khác
   };
   // Tên tiêu đề trang hiện tại
-  const title = pageTitles[location.pathname] || 'Welcome to My System';
+  const title = pageTitles[location.pathname] || (
+    location.pathname.startsWith('/smart-factory')
+      ? 'Smart Factory · Robot Monitoring'
+      : 'Welcome to My System'
+  );
 
   useEffect(() => {
     document.title = title

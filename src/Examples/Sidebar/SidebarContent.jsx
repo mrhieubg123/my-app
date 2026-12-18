@@ -376,6 +376,11 @@ const SidebarContent = ({ isMini, selectedItem, setSelectedItem }) => {
       key: "fatp",
       subItems: [
         {
+          label: "Robot Monitoring",
+          icon: <LensOutlinedIcon />,
+          path: "/FATP/smart-factory",
+        },
+        {
           label: "Project Management",
           icon: <LensOutlinedIcon />,
           path: "/FATP/ProjectManagement",
